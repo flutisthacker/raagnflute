@@ -44,6 +44,20 @@
             <li class="nav-item">
                 <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Click to Play</button>
             </li>
+            <li class="nav-item">
+                  <select name="" id="instruments" onchange="location.search='?'+this.selectedOptions[0].value+'=0'" class="form-select" aria-label="Default select example">
+                    <option selected value="acoustic_grand_piano">acoustic_grand_piano</option>
+                    <option value="electric_piano_1">electric_piano_1</option>
+                    <option value="acoustic_guitar_nylon">acoustic_guitar_nylon</option>
+                    <option value="electric_guitar_clean">electric_guitar_clean</option>
+                    <option value="violin">violin</option>
+                    <option value="trumpet">trumpet</option>
+                    <option value="flute">flute</option>
+                    <option value="synth_bass_1">synth_bass_1</option>
+                    <option value="pad_1_new_age">pad_1_new_age</option>
+                    <option value="drum_kit">drum_kit</option>
+                    </select>
+            </li>
         </ul>
       </div>
     </div>
@@ -306,7 +320,8 @@
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let piano;
 // myinstrument=document.querySelector("#instruments").selectedOptions[0].value
-myinstrument="flute"
+let newPlay=location.search.split("=")[1]=="0"
+myinstrument=location.search.split("=")[0]||"flute"
 mySoundFont=Soundfont.instrument(audioCtx,myinstrument).then(function(instrument) {
         piano = instrument;
     });
@@ -366,7 +381,6 @@ function play(frequency,times){
         }
     }
 
-    let newPlay=location.search=="?c=0"
     function playnote(mynotedd,mytimdd){
         // console.log("mynotedd"+mynotedd)
         if(mytimdd>=mynotedd.length){
