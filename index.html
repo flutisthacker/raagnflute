@@ -300,10 +300,16 @@
 
     </script>
     <script src="music.js"></script>
-    
+    <script src="https://transposenotes.pages.dev/views/soundfont-player.min.js"></script>
     <script src="midi.js"></script>
     <script>
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let piano;
+// myinstrument=document.querySelector("#instruments").selectedOptions[0].value
+myinstrument="flute"
+mySoundFont=Soundfont.instrument(ctx,myinstrument).then(function(instrument) {
+        piano = instrument;
+    });
 var mytimint,mytimeout;
 
 function play(frequency,times){
@@ -334,7 +340,9 @@ function play(frequency,times){
         play(261.6,1)
         play(370.0,1)
     }
-    
+    function tPlay(note,time){
+        piano.play(note, time, { gain: 2, duration: 1 });
+    }
     function myTimer(){
         if(mytimd>8){
             document.getElementById("timer").innerHTML ="";
@@ -357,6 +365,7 @@ function play(frequency,times){
         }
     }
 
+    let newPlay=location.search=="c=0"
     function playnote(mynotedd,mytimdd){
         // console.log("mynotedd"+mynotedd)
         if(mytimdd>=mynotedd.length){
@@ -366,7 +375,7 @@ function play(frequency,times){
         if(notesB.indexOf(mynotedd[mytimdd-1]) == (notesB.length-1)){
             // index of the note in current beat is equal to the -
             // without randomNOte the note is played twice rathe than extending
-            play(prevnote[randomNote],2)
+            newPlay?tPlay(mynotedd[mytimdd-1]+"0",2):play(prevnote[randomNote],2)
         }
         else{
             // previous note is stored in frequency and played on else
@@ -383,7 +392,7 @@ function play(frequency,times){
                     // var mytimeout=setInterval(play(440,1),250)
                     // setTimeout(clearInterval(mytimeout),500)
             }else{
-                play(prevnote,1)
+                newPlay?tPlay(mynotedd[mytimdd-1]+"4",1):play(prevnote,1)         
             }
         }
     }
