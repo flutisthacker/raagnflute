@@ -307,7 +307,7 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let piano;
 // myinstrument=document.querySelector("#instruments").selectedOptions[0].value
 myinstrument="flute"
-mySoundFont=Soundfont.instrument(ctx,myinstrument).then(function(instrument) {
+mySoundFont=Soundfont.instrument(audioCtx,myinstrument).then(function(instrument) {
         piano = instrument;
     });
 var mytimint,mytimeout;
