@@ -321,7 +321,7 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let piano;
 // myinstrument=document.querySelector("#instruments").selectedOptions[0].value
 let newPlay=location.search.split("=")[1]=="0"
-myinstrument=location.search.split("=")[0]||"flute"
+myinstrument=location.search.split("=")[0].substr(1,)||"flute"
 mySoundFont=Soundfont.instrument(audioCtx,myinstrument).then(function(instrument) {
         piano = instrument;
     });
