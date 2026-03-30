@@ -341,6 +341,7 @@ function play(frequency,times){
         play(370.0,1)
     }
     function tPlay(note,time){
+        console.log(note,time)
         piano.play(note, time, { gain: 2, duration: 1 });
     }
     function myTimer(){
@@ -365,7 +366,7 @@ function play(frequency,times){
         }
     }
 
-    let newPlay=location.search=="c=0"
+    let newPlay=location.search=="?c=0"
     function playnote(mynotedd,mytimdd){
         // console.log("mynotedd"+mynotedd)
         if(mytimdd>=mynotedd.length){
