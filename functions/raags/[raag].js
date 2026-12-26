@@ -1,4 +1,4 @@
-const static={
+const staticData={
           id: 'c-{name}',
           name: '{name}',
           altNames: ['{name}'],
@@ -29,5 +29,5 @@ const static={
           references: ''
 }
 export async function onRequest(context) {
-      return new Response(JSON.stringify(static));
+      return new Response(JSON.stringify(staticData));
 }
